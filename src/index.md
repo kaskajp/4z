@@ -5,6 +5,9 @@ title: 4z
 
 <div class="home-list">
 
+- [Plinket](https://github.com/kaskajp/plinket)
+A native iOS and macOS music player for your Navidrome library.
+
 - [filmarkivet-dl](https://git.4z.nu/jonas/filmarkivet-dl)
 Downloads all videos from a given category page on filmarkivet.se using svtplay-dl.
 
