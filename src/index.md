@@ -5,6 +5,9 @@ title: 4z
 
 <div class="home-list">
 
+- [Krogform](https://krogform.se/)
+Create and manage restaurant websites, menus and opening hours from your phone.
+
 - [Plinket](https://github.com/kaskajp/plinket)
 A native iOS and macOS music player for your Navidrome library.
 
