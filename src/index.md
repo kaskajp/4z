@@ -5,6 +5,9 @@ title: 4z
 
 <div class="home-list">
 
+- [Stowpot](https://stowpot.com/)
+An open-source, self-hosted CMS for managing content with AI assistants.
+
 - [Krogform](https://krogform.se/)
 Create and manage restaurant websites, menus and opening hours from your phone.
 
