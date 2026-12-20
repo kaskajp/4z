@@ -1,0 +1,13 @@
+---
+layout: base.njk
+pagination:
+  data: site.notes
+  size: 1
+  alias: note
+permalink: "/{{ note.slug }}/"
+---
+<article class="prose wrap">
+  <a class="back" href="/#notes">← All notes</a>
+  <h1>{{ note.title | escape }}</h1>
+  {{ note.html | safe }}
+</article>

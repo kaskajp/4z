@@ -1,0 +1,134 @@
+{
+  "intro": "Apps, tools and experiments by",
+  "author": "Jonas Raneryd Imaizumi",
+  "description": "Explore apps, open-source tools and technical notes by Jonas Raneryd Imaizumi, including Goofetti, Stowpot, Plinket and Krogform.",
+  "projects": [
+    {
+      "name": "Goofetti",
+      "category": "Apps",
+      "description": "A playful selfie camera with animated filters and face effects, all on your device.",
+      "tags": ["iOS", "Android"],
+      "url": "https://goofetti.com/",
+      "cover": "goofetti"
+    },
+    {
+      "name": "Stowpot",
+      "category": "Tools",
+      "description": "A self-hosted, open-source CMS for managing content with AI assistants.",
+      "tags": ["Rust", "MCP"],
+      "url": "https://stowpot.com/",
+      "cover": "stowpot"
+    },
+    {
+      "name": "Plinket",
+      "category": "Apps",
+      "description": "A native music player for listening to your Navidrome library, one album at a time.",
+      "tags": ["iOS", "macOS"],
+      "url": "https://github.com/kaskajp/plinket",
+      "cover": "plinket"
+    },
+    {
+      "name": "Krogform",
+      "category": "Web",
+      "description": "Build a restaurant website and update menus and opening hours from your phone.",
+      "tags": ["Web", "Restaurants"],
+      "url": "https://krogform.se/",
+      "cover": "krogform"
+    },
+    {
+      "name": "VimWiki Autocomplete Links",
+      "category": "Tools",
+      "description": "Complete links to other notes as you type in VimWiki.",
+      "tags": ["Vim", "Plugin"],
+      "url": "https://github.com/kaskajp/vimwiki-autocomplete-links",
+      "cover": "vimwiki"
+    },
+    {
+      "name": "Monooki",
+      "category": "Web",
+      "description": "A self-hosted inventory for keeping track of what you own and where it lives.",
+      "tags": ["Web", "Self-hosted"],
+      "url": "https://github.com/kaskajp/monooki",
+      "cover": "monooki"
+    },
+    {
+      "name": "filmarkivet-dl",
+      "category": "Tools",
+      "description": "Download an entire category from the Swedish film archive with svtplay-dl.",
+      "tags": ["CLI", "Video"],
+      "url": "https://git.4z.nu/jonas/filmarkivet-dl",
+      "cover": "film"
+    },
+    {
+      "name": "svtplay-auto-dl",
+      "category": "Tools",
+      "description": "Batch-download SVT Play series and episodes into folders ready for Jellyfin.",
+      "tags": ["CLI", "Jellyfin"],
+      "url": "https://git.4z.nu/jonas/svtplay-auto-dl",
+      "cover": "svt"
+    },
+    {
+      "name": "Lerum Debian Mirror",
+      "category": "Web",
+      "description": "A local mirror serving Debian packages from Lerum, Sweden.",
+      "tags": ["Linux", "Debian"],
+      "url": "https://mirrors.4z.nu/debian/",
+      "cover": "mirror"
+    },
+    {
+      "name": "Archive",
+      "category": "Web",
+      "description": "A curated collection of digital material worth preserving.",
+      "tags": ["Web", "Preservation"],
+      "url": "https://archive.4z.nu/",
+      "cover": "archive"
+    },
+    {
+      "name": "4AM",
+      "category": "Apps",
+      "description": "A macOS music player for albums stored locally or on an SMB share.",
+      "tags": ["macOS", "Music"],
+      "url": "https://github.com/kaskajp/4am",
+      "cover": "4am"
+    },
+    {
+      "name": "FFTPU",
+      "category": "Tools",
+      "description": "Upload files over FTP right from the Mac menu bar.",
+      "tags": ["macOS", "FTP"],
+      "url": "https://github.com/kaskajp/fftpu",
+      "cover": "fftpu"
+    },
+    {
+      "name": "Matrix",
+      "category": "Web",
+      "description": "A cascade of green characters written for a personal project.",
+      "tags": ["JavaScript", "Animation"],
+      "url": "https://github.com/kaskajp/matrix",
+      "demo": "https://jsbin.com/jewezad/edit?html,js,output",
+      "cover": "matrix"
+    }
+  ],
+  "notes": [
+    {
+      "slug": "pages/debian-mirror-pi5-guide",
+      "title": "Debian Mirror Setup Guide for Raspberry Pi 5",
+      "description": "Host your own Debian mirror with debmirror, a Raspberry Pi 5, systemd and Caddy."
+    },
+    {
+      "slug": "pages/vimwiki-autocomplete-links",
+      "title": "VimWiki Autocomplete Links",
+      "description": "Set up a custom Vim completion function to link your VimWiki notes with Ctrl-Space."
+    },
+    {
+      "slug": "furigana",
+      "title": "Furigana in HTML",
+      "description": "Add Japanese pronunciation guides with HTML ruby tags, with examples and accessibility tips."
+    },
+    {
+      "slug": "changelog",
+      "title": "Changelog",
+      "description": "A history of the features, projects and design changes on 4z.nu."
+    }
+  ]
+}

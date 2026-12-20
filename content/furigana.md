@@ -1,8 +1,3 @@
----
-layout: base.njk
-title: Furigana in HTML
----
-
 ## What is furigana?
 
 Furigana are small phonetic guides shown above (or beside) Japanese characters to indicate pronunciation. In HTML, furigana are implemented with the `ruby` family of elements.

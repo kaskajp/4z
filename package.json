@@ -1,13 +1,14 @@
 {
   "name": "4z-site",
   "version": "2.3.2",
-  "description": "Blurring the lines between human and machine creativity.",
-  "main": "index.js",
+  "description": "Apps, tools and notes by Jonas Raneryd Imaizumi.",
   "scripts": {
     "build": "eleventy",
     "build:prod": "ELEVENTY_ENV=production eleventy",
     "serve": "eleventy --serve",
-    "clean": "rm -rf docs"
+    "clean": "rm -rf _site",
+    "test": "node --test",
+    "seed": "node scripts/seed.js"
   },
   "keywords": [
     "11ty",
@@ -20,7 +21,7 @@
     "@11ty/eleventy": "^3.1.2"
   },
   "dependencies": {
-    "glob": "^11.0.3",
-    "markdown-it": "^14.1.0"
+    "markdown-it": "^14.1.0",
+    "sanitize-html": "^2.19.0"
   }
 }

@@ -1,35 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ title }}</title>
-  <link rel="icon" href="/assets/images/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set title = (note.title ~ " · 4z.nu") if note else ("4z.nu · Projects and notes by " ~ site.author) %}
+  {% set description = note.description if note else site.description %}
+  <title>{{ title | escape }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <meta name="author" content="{{ site.author | escape }}">
+  <meta name="theme-color" content="#060b0c">
+  <link rel="canonical" href="https://4z.nu{{ page.url }}">
+  <link rel="icon" href="/assets/images/cat.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  {% if not note %}<link rel="preload" href="/assets/images/lake-small.webp" media="(max-width: 740px)" as="image" fetchpriority="high">
+  <link rel="preload" href="/assets/images/lake.webp" media="(min-width: 741px)" as="image" fetchpriority="high">{% endif %}
   <link rel="stylesheet" href="/assets/css/style.css">
+  <meta property="og:type" content="{{ 'article' if note else 'website' }}">
+  <meta property="og:site_name" content="4z.nu">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="https://4z.nu{{ page.url }}">
+  <meta property="og:image" content="https://4z.nu/assets/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="4z.nu overlooking a moonlit mountain lake in pixel art">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ title | escape }}">
+  <meta name="twitter:description" content="{{ description | escape }}">
+  <meta name="twitter:image" content="https://4z.nu/assets/images/share.png">
+  <script type="application/ld+json">{{ site | schema(note, page.url) | jsonLd | safe }}</script>
+  {% if not note %}<script defer src="/assets/home.js"></script>{% endif %}
 </head>
 <body>
-  <header>
-    <a href="/" class="diam text-center">
-  ▄  ▗▖▄▄▄▄▄ 
-  █  ▐▌ ▄▄▄▀ 
-  ▀▀▀▜▌█▄▄▄▄ 
-     ▐▌      
-    </a>
-    <div class="text-center">
-      <em class="site-tagline">Blurring the lines between human and machine creativity.</em>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap masthead">
+    <a class="brand" href="/" aria-label="jonas@4z:~$ · 4z.nu home"><img src="/assets/images/cat.svg" width="36" height="32" alt=""><span>jonas<span class="mint">@</span>4z<span class="mint">:~$</span></span></a>
+    <nav aria-label="Primary">
+      <a href="/#projects">Projects</a>
+      <a href="/#notes">Notes</a>
+      <a href="https://github.com/kaskajp">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    </nav>
   </header>
-
-  <div class="divider">░</div>
-  
-  <main>
-    {{ content | safe }}
-  </main>
-
-  <div class="divider">░</div>
-  
-  <footer class="text-center">
+  <main id="main">{{ content | safe }}</main>
+  <footer class="wrap">
+    <span>© {{ site.author | escape }}</span>
     <a href="/changelog/">Changelog</a>
+    <a href="#">Back to top ↑</a>
   </footer>
 </body>
-</html> 
+</html>
