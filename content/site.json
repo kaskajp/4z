@@ -4,6 +4,22 @@
   "description": "Explore apps, open-source tools and technical notes by Jonas Raneryd Imaizumi, including Goofetti, Stowpot, Plinket and Krogform.",
   "projects": [
     {
+      "name": "Bottery",
+      "category": "Apps",
+      "description": "See how much Codex and Claude Code usage you have left, right in your Mac’s menu bar.",
+      "tags": ["macOS", "Private preview"],
+      "url": "https://bottery.4z.nu/",
+      "cover": "bottery"
+    },
+    {
+      "name": "Castachio",
+      "category": "Apps",
+      "description": "Stream video and audio from your iPhone or iPad to a Google TV or projector over AirPlay.",
+      "tags": ["Google TV", "In development"],
+      "url": "https://castachio.4z.nu/",
+      "cover": "castachio"
+    },
+    {
       "name": "Goofetti",
       "category": "Apps",
       "description": "A playful selfie camera with animated filters and face effects, all on your device.",
