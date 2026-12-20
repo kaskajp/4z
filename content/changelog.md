@@ -1,9 +1,3 @@
----
-layout: base.njk
-title: Changelog
-permalink: /changelog/
----
-
 A chronological record of notable changes, improvements, and additions to this website.
 
 ## 2.3.2 2026-03-11

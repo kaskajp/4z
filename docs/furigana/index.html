@@ -1,29 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Furigana in HTML</title>
-  <link rel="icon" href="/assets/images/favicon.ico">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+  <title>Furigana in HTML · 4z.nu</title>
+  <meta name="description" content="Add Japanese pronunciation guides with HTML ruby tags, with examples and accessibility tips.">
+  <meta name="author" content="Jonas Raneryd Imaizumi">
+  <meta name="theme-color" content="#060b0c">
+  <link rel="canonical" href="https://4z.nu/furigana/">
+  <link rel="icon" href="/assets/images/cat.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="/assets/css/style.css?v=03a77b77aeaf">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="4z.nu">
+  <meta property="og:title" content="Furigana in HTML · 4z.nu">
+  <meta property="og:description" content="Add Japanese pronunciation guides with HTML ruby tags, with examples and accessibility tips.">
+  <meta property="og:url" content="https://4z.nu/furigana/">
+  <meta property="og:image" content="https://4z.nu/assets/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="4z.nu overlooking a moonlit mountain lake in pixel art">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Furigana in HTML · 4z.nu">
+  <meta name="twitter:description" content="Add Japanese pronunciation guides with HTML ruby tags, with examples and accessibility tips.">
+  <meta name="twitter:image" content="https://4z.nu/assets/images/share.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://4z.nu/furigana/","name":"Furigana in HTML","description":"Add Japanese pronunciation guides with HTML ruby tags, with examples and accessibility tips.","image":"https://4z.nu/assets/images/share.png","author":{"@type":"Person","name":"Jonas Raneryd Imaizumi","url":"https://4z.nu/","sameAs":"https://github.com/kaskajp"},"headline":"Furigana in HTML"}</script>
+
 </head>
 <body>
-  <header>
-    <a href="/" class="diam text-center">
-  ▄  ▗▖▄▄▄▄▄ 
-  █  ▐▌ ▄▄▄▀ 
-  ▀▀▀▜▌█▄▄▄▄ 
-     ▐▌      
-    </a>
-    <div class="text-center">
-      <em class="site-tagline">Blurring the lines between human and machine creativity.</em>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap masthead">
+    <a class="brand" href="/" aria-label="jonas@4z:~$ · 4z.nu home"><img src="/assets/images/cat.svg" width="36" height="32" alt=""><span>jonas<span class="mint">@</span>4z<span class="mint">:~$</span></span></a>
+    <nav aria-label="Primary">
+      <a href="/#projects">Projects</a>
+      <a href="/#notes">Notes</a>
+      <a href="https://github.com/kaskajp">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    </nav>
   </header>
-
-  <div class="divider">░</div>
-  
-  <main>
-    <h2>What is furigana?</h2>
+  <main id="main"><article class="prose wrap">
+  <a class="back" href="/#notes">← All notes</a>
+  <h1>Furigana in HTML</h1>
+  <h2>What is furigana?</h2>
 <p>Furigana are small phonetic guides shown above (or beside) Japanese characters to indicate pronunciation. In HTML, furigana are implemented with the <code>ruby</code> family of elements.</p>
 <h2>The <code>ruby</code> elements</h2>
 <ul>
@@ -39,7 +60,7 @@
   <ruby>漢<rt>かん</rt>字<rt>じ</rt></ruby>
 </p>
 <p>Code:</p>
-<pre><code class="language-html">&lt;ruby&gt;漢&lt;rt&gt;かん&lt;/rt&gt;字&lt;rt&gt;じ&lt;/rt&gt;&lt;/ruby&gt;
+<pre><code>&lt;ruby&gt;漢&lt;rt&gt;かん&lt;/rt&gt;字&lt;rt&gt;じ&lt;/rt&gt;&lt;/ruby&gt;
 </code></pre>
 <p>Using <code>rb</code> to group base text with a single annotation:</p>
 <p>Rendered:</p>
@@ -47,13 +68,13 @@
   <ruby><rb>今日</rb><rt>きょう</rt></ruby>
 </p>
 <p>Code:</p>
-<pre><code class="language-html">&lt;ruby&gt;
+<pre><code>&lt;ruby&gt;
   &lt;rb&gt;今日&lt;/rb&gt;
   &lt;rt&gt;きょう&lt;/rt&gt;
 &lt;/ruby&gt;
 </code></pre>
 <p>With <code>rp</code> fallback for older browsers/screen readers that don’t support ruby:</p>
-<pre><code class="language-html">&lt;ruby&gt;
+<pre><code>&lt;ruby&gt;
   &lt;rb&gt;東京&lt;/rb&gt;
   &lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;とうきょう&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;
 &lt;/ruby&gt;
@@ -61,9 +82,9 @@
 <h2>Accessibility notes</h2>
 <ul>
 <li>Keep the base text readable without ruby; use <code>rp</code> for graceful fallback.</li>
-<li>Consider setting <code>lang=&quot;ja&quot;</code> on a container so assistive tech applies Japanese rules:</li>
+<li>Consider setting <code>lang="ja"</code> on a container so assistive tech applies Japanese rules:</li>
 </ul>
-<pre><code class="language-html">&lt;p lang=&quot;ja&quot;&gt;
+<pre><code>&lt;p lang="ja"&gt;
   &lt;ruby&gt;明日&lt;rt&gt;あした&lt;/rt&gt;&lt;/ruby&gt;は休みです。
 &lt;/p&gt;
 </code></pre>
@@ -72,7 +93,7 @@
 </ul>
 <h2>Styling furigana with CSS</h2>
 <p>The default placement is usually above the base text in horizontal Japanese. You can control it with CSS:</p>
-<pre><code class="language-css">/* Place furigana above (horizontal text) or right (vertical text) */
+<pre><code>/* Place furigana above (horizontal text) or right (vertical text) */
 ruby { ruby-position: over; }
 
 /* Tweak spacing and alignment */
@@ -87,7 +108,7 @@ rt { font-size: 0.6em; letter-spacing: 0.05em; }
   <ruby>食<rt>しょく</rt>事<rt>じ</rt>中<rt>ちゅう</rt></ruby>
 </p>
 <p>Code:</p>
-<pre><code class="language-html">&lt;ruby&gt;
+<pre><code>&lt;ruby&gt;
   食&lt;rt&gt;しょく&lt;/rt&gt;事&lt;rt&gt;じ&lt;/rt&gt;中&lt;rt&gt;ちゅう&lt;/rt&gt;
 &lt;/ruby&gt;
 </code></pre>
@@ -96,12 +117,12 @@ rt { font-size: 0.6em; letter-spacing: 0.05em; }
 <li>MDN: Ruby annotation — <code>https://developer.mozilla.org/docs/Web/HTML/Element/ruby</code></li>
 </ul>
 
-  </main>
-
-  <div class="divider">░</div>
-  
-  <footer class="text-center">
+</article>
+</main>
+  <footer class="wrap">
+    <span>© Jonas Raneryd Imaizumi</span>
     <a href="/changelog/">Changelog</a>
+    <a href="#">Back to top ↑</a>
   </footer>
 </body>
-</html> 
+</html>

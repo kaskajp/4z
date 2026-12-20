@@ -1,0 +1,61 @@
+---
+layout: base.njk
+---
+<section class="hero" aria-label="Introduction">
+  <div class="scene" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 740px)" srcset="/assets/images/lake-small.webp">
+      <img src="/assets/images/lake.webp" width="2172" height="724" alt="" fetchpriority="high">
+    </picture>
+    <div class="stars"></div>
+    <canvas class="ripples" width="520" height="72"></canvas>
+  </div>
+  <div class="wrap intro">
+    <h1><img src="/assets/images/wordmark.svg" width="430" height="100" alt="4z.nu"><span class="cursor"></span></h1>
+    <p>{{ site.intro | escape }}<br><strong>{{ site.author | escape }}</strong></p>
+    <button class="motion" type="button" aria-label="Pause animation" hidden>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M6 4v10m6-10v10"/></svg>
+    </button>
+  </div>
+</section>
+<section class="wrap" id="projects" aria-labelledby="project-title">
+  <div class="toolbar">
+    <h2 id="project-title"><span class="prompt" aria-hidden="true">&gt;_</span> Projects</h2>
+    <div class="controls" hidden>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" aria-pressed="true" data-filter="">All</button>
+        {% for category in site.categories %}
+        <button type="button" aria-pressed="false" data-filter="{{ category | escape }}">{{ category | escape }}</button>
+        {% endfor %}
+      </div>
+      <div class="views" role="group" aria-label="Project layout">
+        <button type="button" aria-label="Grid view" aria-pressed="true" data-view="grid">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1.5 1.5h5.7v5.7H1.5zm9.3 0h5.7v5.7h-5.7zM1.5 10.8h5.7v5.7H1.5zm9.3 0h5.7v5.7h-5.7z"/></svg>
+        </button>
+        <button type="button" aria-label="List view" aria-pressed="false" data-view="list">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 3h2m2 0h12M1 9h2m2 0h12M1 15h2m2 0h12"/></svg>
+        </button>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+  </div>
+  <ul class="gallery">
+    {% for item in site.projects %}
+    <li class="project" data-category="{{ item.category | escape }}">
+      <img class="cover" src="{{ item.coverUrl }}" width="766" height="340" alt="" loading="lazy" fetchpriority="low">
+      <div class="details">
+        <h3><a href="{{ item.url | escape }}">{{ item.name | escape }} <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></h3>
+        <p>{{ item.description | escape }}</p>
+        <div class="tags">{% for tag in item.tags %}<span>{{ tag | escape }}</span>{% endfor %}
+        {% if item.demo %}<a href="{{ item.demo | escape }}">Demo ↗</a>{% endif %}</div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+<section class="wrap" id="notes" aria-labelledby="notes-title">
+  <h2 id="notes-title"><span class="prompt" aria-hidden="true">&gt;_</span> Notes</h2>
+  {% for item in site.notes %}
+    {% if item.slug != "changelog" %}<a href="/{{ item.slug }}/">{{ item.title | escape }}<span aria-hidden="true">→</span></a>{% endif %}
+  {% endfor %}
+</section>
