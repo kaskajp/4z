@@ -1,44 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VimWiki Autocomplete Links</title>
-  <link rel="icon" href="/assets/images/favicon.ico">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+  <title>VimWiki Autocomplete Links · 4z.nu</title>
+  <meta name="description" content="Set up a custom Vim completion function to link your VimWiki notes with Ctrl-Space.">
+  <meta name="author" content="Jonas Raneryd Imaizumi">
+  <meta name="theme-color" content="#060b0c">
+  <link rel="canonical" href="https://4z.nu/pages/vimwiki-autocomplete-links/">
+  <link rel="icon" href="/assets/images/cat.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="/assets/css/style.css?v=03a77b77aeaf">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="4z.nu">
+  <meta property="og:title" content="VimWiki Autocomplete Links · 4z.nu">
+  <meta property="og:description" content="Set up a custom Vim completion function to link your VimWiki notes with Ctrl-Space.">
+  <meta property="og:url" content="https://4z.nu/pages/vimwiki-autocomplete-links/">
+  <meta property="og:image" content="https://4z.nu/assets/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="4z.nu overlooking a moonlit mountain lake in pixel art">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VimWiki Autocomplete Links · 4z.nu">
+  <meta name="twitter:description" content="Set up a custom Vim completion function to link your VimWiki notes with Ctrl-Space.">
+  <meta name="twitter:image" content="https://4z.nu/assets/images/share.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://4z.nu/pages/vimwiki-autocomplete-links/","name":"VimWiki Autocomplete Links","description":"Set up a custom Vim completion function to link your VimWiki notes with Ctrl-Space.","image":"https://4z.nu/assets/images/share.png","author":{"@type":"Person","name":"Jonas Raneryd Imaizumi","url":"https://4z.nu/","sameAs":"https://github.com/kaskajp"},"headline":"VimWiki Autocomplete Links"}</script>
+
 </head>
 <body>
-  <header>
-    <a href="/" class="diam text-center">
-  ▄  ▗▖▄▄▄▄▄ 
-  █  ▐▌ ▄▄▄▀ 
-  ▀▀▀▜▌█▄▄▄▄ 
-     ▐▌      
-    </a>
-    <div class="text-center">
-      <em class="site-tagline">Blurring the lines between human and machine creativity.</em>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap masthead">
+    <a class="brand" href="/" aria-label="jonas@4z:~$ · 4z.nu home"><img src="/assets/images/cat.svg" width="36" height="32" alt=""><span>jonas<span class="mint">@</span>4z<span class="mint">:~$</span></span></a>
+    <nav aria-label="Primary">
+      <a href="/#projects">Projects</a>
+      <a href="/#notes">Notes</a>
+      <a href="https://github.com/kaskajp">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    </nav>
   </header>
-
-  <div class="divider">░</div>
-  
-  <main>
-    <h1>VimWiki Autocomplete Links</h1>
-<p><strong>UPDATE December 4, 2025</strong>: This is just an early version of a plugin. See <a href="https://github.com/kaskajp/vimwiki-autocomplete-links">VimWiki Autocomplete Links</a> for the latest version.</p>
+  <main id="main"><article class="prose wrap">
+  <a class="back" href="/#notes">← All notes</a>
+  <h1>VimWiki Autocomplete Links</h1>
+  <p><strong>UPDATE December 4, 2025</strong>: This is just an early version of a plugin. See <a href="https://github.com/kaskajp/vimwiki-autocomplete-links">VimWiki Autocomplete Links</a> for the latest version.</p>
 <p>This is a custom completion function for Vimwiki links. It allows you to autocomplete links by pressing Ctrl-Space.</p>
 <p>E.g. type <code>[[Debian</code> and press Ctrl-Space to open the autocomplete menu. Use arrow up/down to choose and press enter. Enter appends ]] to complete the link.</p>
-<p>Note: It does not fuzzy match, in my example above, it will match &quot;Debian Setup Guide&quot; but not &quot;My great Debian Setup Guide&quot;. Also replace <code>~/yourwiki/</code> with the path to your wiki.</p>
+<p>Note: It does not fuzzy match, in my example above, it will match "Debian Setup Guide" but not "My great Debian Setup Guide". Also replace <code>~/yourwiki/</code> with the path to your wiki.</p>
 <p>Add this to your <code>.vimrc</code> file:</p>
-<pre><code class="language-vim">function! VimwikiLinkComplete(findstart, base) abort
-  &quot; 1) Find where completion starts
+<pre><code>function! VimwikiLinkComplete(findstart, base) abort
+  " 1) Find where completion starts
   if a:findstart
     let line = getline('.')
     let col = col('.') - 1
 
-    &quot; Walk backwards to find [[
+    " Walk backwards to find [[
     while col &gt; 1
       if line[col - 1] == '[' &amp;&amp; line[col - 2] == '['
-        &quot; Completion starts right after [[
+        " Completion starts right after [[
         return col
       endif
       let col -= 1
@@ -47,21 +67,21 @@
     return -1
   endif
 
-  &quot; 2) Build completion list
+  " 2) Build completion list
   let base = a:base
   let wiki = get(g:vimwiki_list, 0, {})
   let root = expand(get(wiki, 'path', '~/yourwiki/'))
   let ext  = get(wiki, 'ext', '.md')
 
-  &quot; Find all wiki files
+  " Find all wiki files
   let files = split(globpath(root, '**/*' . ext), '\n')
   let res = []
 
   for f in files
-    &quot; Use filename without extension, e.g. note.md -&gt; note
+    " Use filename without extension, e.g. note.md -&gt; note
     let name = fnamemodify(f, ':t:r')
 
-    &quot; Only include names that start with what you've typed
+    " Only include names that start with what you've typed
     if name =~? '^' . escape(base, '.*$^~\')
       call add(res, name)
     endif
@@ -70,40 +90,40 @@
   return res
 endfunction
 
-&quot; Autocomplete links in Vimwiki ([[go..)
-&quot; Press ctrl-space to open autocomplete menu, use arrow up/down
-&quot; to choose and press enter. Enter appends ]] to complete the link.
+" Autocomplete links in Vimwiki ([[go..)
+" Press ctrl-space to open autocomplete menu, use arrow up/down
+" to choose and press enter. Enter appends ]] to complete the link.
 augroup VimwikiLinkCompletion
   autocmd!
-  &quot; Use our custom completion function in vimwiki buffers
+  " Use our custom completion function in vimwiki buffers
   autocmd FileType vimwiki setlocal completefunc=VimwikiLinkComplete
 
-  &quot; Popup menu behavior (optional but nice)
+  " Popup menu behavior (optional but nice)
   autocmd FileType vimwiki setlocal completeopt=menuone
 
-  &quot; Ctrl-Space triggers vimwiki completion
+  " Ctrl-Space triggers vimwiki completion
   autocmd FileType vimwiki inoremap &lt;buffer&gt; &lt;C-Space&gt; &lt;C-x&gt;&lt;C-u&gt;
 
-  &quot; When popup is visible:
-  &quot;   &lt;CR&gt; = accept current item + append ]]
-  &quot; When popup is not visible:
-  &quot;   &lt;CR&gt; = normal newline
+  " When popup is visible:
+  "   &lt;CR&gt; = accept current item + append ]]
+  " When popup is not visible:
+  "   &lt;CR&gt; = normal newline
   autocmd FileType vimwiki inoremap &lt;expr&gt;&lt;buffer&gt; &lt;CR&gt; pumvisible()
-        \ ? &quot;\&lt;C-y&gt;]]&quot;
-        \ : &quot;\&lt;CR&gt;&quot;
+        \ ? "\&lt;C-y&gt;]]"
+        \ : "\&lt;CR&gt;"
 augroup END
 
-&quot; When popup menu is visible, make &lt;Down&gt;/&lt;Up&gt; behave like &lt;C-n&gt;/&lt;C-p&gt;
-inoremap &lt;expr&gt; &lt;Down&gt; pumvisible() ? &quot;\&lt;C-n&gt;&quot; : &quot;\&lt;Down&gt;&quot;
-inoremap &lt;expr&gt; &lt;Up&gt;   pumvisible() ? &quot;\&lt;C-p&gt;&quot; : &quot;\&lt;Up&gt;&quot;
+" When popup menu is visible, make &lt;Down&gt;/&lt;Up&gt; behave like &lt;C-n&gt;/&lt;C-p&gt;
+inoremap &lt;expr&gt; &lt;Down&gt; pumvisible() ? "\&lt;C-n&gt;" : "\&lt;Down&gt;"
+inoremap &lt;expr&gt; &lt;Up&gt;   pumvisible() ? "\&lt;C-p&gt;" : "\&lt;Up&gt;"
 </code></pre>
 
-  </main>
-
-  <div class="divider">░</div>
-  
-  <footer class="text-center">
+</article>
+</main>
+  <footer class="wrap">
+    <span>© Jonas Raneryd Imaizumi</span>
     <a href="/changelog/">Changelog</a>
+    <a href="#">Back to top ↑</a>
   </footer>
 </body>
-</html> 
+</html>

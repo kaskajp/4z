@@ -1,6 +1,6 @@
 # 4z.nu
 
-Eleventy renders the project gallery, notes and sitemap from Stowpot. Nginx serves the generated files. Visitors never contact the CMS. The checked-in `docs/` directory is the previous GitHub Pages site and stays separate from the new output in `_site/`.
+Eleventy renders the project gallery, notes and sitemap from Stowpot. Nginx serves the generated files. Visitors never contact the CMS. The checked-in `docs/` directory is a GitHub Pages snapshot for the DNS transition. Coolify builds `_site/` independently.
 
 ## Local development
 
@@ -39,4 +39,4 @@ docker build -t fourz .
 docker run --rm --env-file .env --network "$CMS_NETWORK" -p 127.0.0.1:4242:8080 fourz
 ```
 
-Use a signed GitHub push webhook to Coolify. Keep automatic deployment disabled until launch approval. At launch, configure the apex and www domains with the apex as canonical, enable deployment on push and verify the first deployment before switching DNS. Check HTTPS, the www redirect, the existing guide URLs, `/robots.txt`, `/sitemap.xml` and `/assets/images/share.png`. Repeat Lighthouse against the public URL. Preview hostnames receive a noindex header.
+Use a signed GitHub push webhook to deploy `main` through Coolify. Configure the apex and www domains with the apex as canonical. Check HTTPS, the www redirect, the existing guide URLs, `/robots.txt`, `/sitemap.xml` and `/assets/images/share.png` after switching DNS. Repeat Lighthouse against the public URL. Preview hostnames receive a noindex header.
