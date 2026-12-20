@@ -35,13 +35,18 @@ function reader(env) {
   };
 }
 
+async function assetUrl(path) {
+  const contents = await fs.readFile("src/assets/" + path);
+  const version = createHash("sha256").update(contents).digest("hex").slice(0, 12);
+  return "/assets/" + path + "?v=" + version;
+}
+
 async function project(data) {
   const { name, description, category, cover, tags, url, demo } = data;
   [name, description, category, ...tags].forEach(requiredText);
   if (!/^[a-z0-9-]+$/.test(cover)) throw new Error("Invalid cover for " + name);
-  const image = await fs.readFile("src/assets/images/" + cover + ".webp");
-  const version = createHash("sha256").update(image).digest("hex").slice(0, 12);
-  return { name, description, category, cover, version, tags, url: externalLink(url), demo: demo && externalLink(demo) };
+  const coverUrl = await assetUrl("images/" + cover + ".webp");
+  return { name, description, category, coverUrl, tags, url: externalLink(url), demo: demo && externalLink(demo) };
 }
 
 async function article({ slug, title, description, id }, read) {
@@ -61,6 +66,8 @@ module.exports = async function site() {
   const projects = await Promise.all(data.projects.map(project));
   if (!projects.length) throw new Error("Empty project list");
   return {
+    stylesheet: await assetUrl("css/style.css"),
+    homeScript: await assetUrl("home.js"),
     intro: requiredText(data.intro),
     author: requiredText(data.author),
     description: requiredText(data.description),

@@ -15,7 +15,7 @@
   <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   {% if not note %}<link rel="preload" href="/assets/images/lake-small.webp" media="(max-width: 740px)" as="image" fetchpriority="high">
   <link rel="preload" href="/assets/images/lake.webp" media="(min-width: 741px)" as="image" fetchpriority="high">{% endif %}
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="{{ site.stylesheet }}">
   <meta property="og:type" content="{{ 'article' if note else 'website' }}">
   <meta property="og:site_name" content="4z.nu">
   <meta property="og:title" content="{{ title | escape }}">
@@ -30,7 +30,7 @@
   <meta name="twitter:description" content="{{ description | escape }}">
   <meta name="twitter:image" content="https://4z.nu/assets/images/share.png">
   <script type="application/ld+json">{{ site | schema(note, page.url) | jsonLd | safe }}</script>
-  {% if not note %}<script defer src="/assets/home.js"></script>{% endif %}
+  {% if not note %}<script defer src="{{ site.homeScript }}"></script>{% endif %}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>

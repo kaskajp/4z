@@ -42,7 +42,7 @@ layout: base.njk
   <ul class="gallery">
     {% for item in site.projects %}
     <li class="project" data-category="{{ item.category | escape }}">
-      <img class="cover" src="/assets/images/{{ item.cover }}.webp?v={{ item.version }}" width="766" height="340" alt="" loading="lazy" fetchpriority="low">
+      <img class="cover" src="{{ item.coverUrl }}" width="766" height="340" alt="" loading="lazy" fetchpriority="low">
       <div class="details">
         <h3><a href="{{ item.url | escape }}">{{ item.name | escape }} <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></h3>
         <p>{{ item.description | escape }}</p>

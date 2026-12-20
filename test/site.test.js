@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+const fs = require("node:fs/promises");
 const { test } = require("node:test");
 const site = require("../src/_data/site");
 
@@ -36,6 +37,25 @@ test("renders the selected publication and preserves ruby text without executabl
   assert.equal(published.projects[0].name, "Published");
   assert.match(published.notes[0].html, /<ruby>字<rt>じ<\/rt><\/ruby>/);
   assert.doesNotMatch(published.notes[0].html, /script|alert/);
+});
+
+test("the homepage requests fresh scripts and styles when their content changes", async t => {
+  const { default: Eleventy } = await import("@11ty/eleventy");
+  t.mock.property(process, "env", { ELEVENTY_ENV: "development" });
+  async function homepage() {
+    const pages = await new Eleventy().toJSON();
+    return pages.find(page => page.url === "/").content;
+  }
+  const original = await homepage();
+  const readFile = fs.readFile;
+  t.mock.method(fs, "readFile", (path, ...args) => {
+    if (path === "src/assets/home.js" || path === "src/assets/css/style.css") return Buffer.from("updated");
+    return readFile(path, ...args);
+  });
+  const updated = await homepage();
+  for (const asset of [/src="([^"]*home\.js[^"]*)"/, /href="([^"]*style\.css[^"]*)"/]) {
+    assert.notEqual(updated.match(asset)[1], original.match(asset)[1]);
+  }
 });
 
 test("production fails instead of publishing fixtures when configuration is absent", async t => {
