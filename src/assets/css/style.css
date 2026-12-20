@@ -254,7 +254,13 @@ footer span { margin-right: auto }
   .prose { padding-top: 28px }
 }
 @media (max-width: 600px) {
-  .scene { width: 785px; right: -9%; bottom: 0 }
+  .hero { background-image: radial-gradient(ellipse 270px 225px at right 180px top 60%, #092928, transparent) }
+  .hero::before { background: linear-gradient(transparent 80%, var(--bg)) }
+  .scene {
+    width: 785px;
+    right: -9%;
+    mask-image: linear-gradient(transparent, #0003 7%, black 20%);
+  }
   .intro { height: 467px }
   .gallery { grid-template-columns: 1fr; gap: 22px }
   .details { padding: 20px }
