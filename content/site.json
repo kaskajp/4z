@@ -98,15 +98,6 @@
       "tags": ["macOS", "FTP"],
       "url": "https://github.com/kaskajp/fftpu",
       "cover": "fftpu"
-    },
-    {
-      "name": "Matrix",
-      "category": "Web",
-      "description": "A cascade of green characters written for a personal project.",
-      "tags": ["JavaScript", "Animation"],
-      "url": "https://github.com/kaskajp/matrix",
-      "demo": "https://jsbin.com/jewezad/edit?html,js,output",
-      "cover": "matrix"
     }
   ],
   "notes": [
