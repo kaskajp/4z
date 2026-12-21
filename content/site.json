@@ -4,6 +4,22 @@
   "description": "Explore apps, open-source tools and technical notes by Jonas Raneryd Imaizumi, including Goofetti, Stowpot, Plinket and Krogform.",
   "projects": [
     {
+      "name": "Snaparoni",
+      "category": "Apps",
+      "description": "Take screenshots, record your screen and hide private details before sharing.",
+      "tags": ["macOS", "In development"],
+      "url": "https://snaparoni.4z.nu/",
+      "cover": "snaparoni"
+    },
+    {
+      "name": "Bartini",
+      "category": "Apps",
+      "description": "Tuck seldom-used Mac menu bar icons behind a tiny martini glass. Click to bring them back.",
+      "tags": ["macOS", "In development"],
+      "url": "https://bartini.4z.nu/",
+      "cover": "bartini"
+    },
+    {
       "name": "Bottery",
       "category": "Apps",
       "description": "See how much Codex and Claude Code usage you have left, right in your Mac’s menu bar.",
