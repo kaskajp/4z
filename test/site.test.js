@@ -39,7 +39,7 @@ test("renders the selected publication and preserves ruby text without executabl
   assert.doesNotMatch(published.notes[0].html, /script|alert/);
 });
 
-test("the homepage requests fresh scripts and styles when their content changes", async t => {
+test("the homepage requests fresh assets when their content changes", async t => {
   const { default: Eleventy } = await import("@11ty/eleventy");
   t.mock.property(process, "env", { ELEVENTY_ENV: "development" });
   async function homepage() {
@@ -49,13 +49,23 @@ test("the homepage requests fresh scripts and styles when their content changes"
   const original = await homepage();
   const readFile = fs.readFile;
   t.mock.method(fs, "readFile", (path, ...args) => {
-    if (path === "src/assets/home.js" || path === "src/assets/css/style.css") return Buffer.from("updated");
+    if (["src/assets/home.js", "src/assets/css/style.css", "src/assets/images/share.png"].includes(path)) {
+      return Buffer.from("updated");
+    }
     return readFile(path, ...args);
   });
   const updated = await homepage();
-  for (const asset of [/src="([^"]*home\.js[^"]*)"/, /href="([^"]*style\.css[^"]*)"/]) {
+  const ogImage = /property="og:image" content="([^"]+)"/;
+  for (const asset of [
+    /src="([^"]*home\.js[^"]*)"/,
+    /href="([^"]*style\.css[^"]*)"/,
+    ogImage
+  ]) {
     assert.notEqual(updated.match(asset)[1], original.match(asset)[1]);
   }
+  const image = updated.match(ogImage)[1];
+  assert.equal(updated.match(/name="twitter:image" content="([^"]+)"/)[1], image);
+  assert.equal(JSON.parse(updated.match(/application\/ld\+json">([^<]+)</)[1]).image, image);
 });
 
 test("production fails instead of publishing fixtures when configuration is absent", async t => {
