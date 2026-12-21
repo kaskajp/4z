@@ -11,7 +11,7 @@ module.exports = function(config) {
       url: "https://4z.nu" + url,
       name: note?.title || "4z.nu",
       description: note?.description || site.description,
-      image: "https://4z.nu/assets/images/share.png",
+      image: site.shareImage,
       author
     };
     if (note) return { ...page, headline: note.title };

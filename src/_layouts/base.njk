@@ -21,14 +21,14 @@
   <meta property="og:title" content="{{ title | escape }}">
   <meta property="og:description" content="{{ description | escape }}">
   <meta property="og:url" content="https://4z.nu{{ page.url }}">
-  <meta property="og:image" content="https://4z.nu/assets/images/share.png">
+  <meta property="og:image" content="{{ site.shareImage }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="4z.nu overlooking a moonlit mountain lake in pixel art">
+  <meta property="og:image:alt" content="The mint pixel cat and 4z.nu wordmark over a moonlit mountain lake">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ title | escape }}">
   <meta name="twitter:description" content="{{ description | escape }}">
-  <meta name="twitter:image" content="https://4z.nu/assets/images/share.png">
+  <meta name="twitter:image" content="{{ site.shareImage }}">
   <script type="application/ld+json">{{ site | schema(note, page.url) | jsonLd | safe }}</script>
   {% if not note %}<script defer src="{{ site.homeScript }}"></script>{% endif %}
 </head>

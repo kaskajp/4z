@@ -68,6 +68,7 @@ module.exports = async function site() {
   return {
     stylesheet: await assetUrl("css/style.css"),
     homeScript: await assetUrl("home.js"),
+    shareImage: "https://4z.nu" + await assetUrl("images/share.png"),
     intro: requiredText(data.intro),
     author: requiredText(data.author),
     description: requiredText(data.description),
