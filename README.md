@@ -18,7 +18,7 @@ With no CMS settings, development reads the example publication in `content/site
 
 Use a dedicated [Stowpot](https://github.com/kaskajp/stowpot) instance for the public site. To initialize a new instance, set `STOWPOT_URL` and a temporary `STOWPOT_WRITE_TOKEN`, then run `npm run seed`. Save the printed publication ID. The script creates the notes first, then a JSON item referencing those notes. Identical inputs use the same idempotency keys. Seeding after changing the example content can create new items.
 
-For an existing site, edit the publication in Stowpot. The project array determines display order. Each project has a name, description, HTTPS URL, category, tags and cover. The cover is the filename without the extension of a WebP in `src/assets/images/`. Add new artwork to the repository before referencing it. A ratio near 2.2 to 1 works well. Each note has a title, description, URL slug and Markdown item ID. Keep the existing slugs to preserve links.
+For an existing site, edit the publication in Stowpot. The project array determines display order. Each project has a name, description, HTTPS URL, category, tags and cover. Optional `github` and `demo` fields add secondary HTTPS links to the card. The cover is the filename without the extension of a WebP in `src/assets/images/`. Add new artwork to the repository before referencing it. A ratio near 2.2 to 1 works well. Each note has a title, description, URL slug and Markdown item ID. Keep the existing slugs to preserve links.
 
 Set these variables at runtime only.
 

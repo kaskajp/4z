@@ -47,7 +47,8 @@ layout: base.njk
         <h3><a href="{{ item.url | escape }}">{{ item.name | escape }} <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></h3>
         <p>{{ item.description | escape }}</p>
         <div class="tags">{% for tag in item.tags %}<span>{{ tag | escape }}</span>{% endfor %}
-        {% if item.demo %}<a href="{{ item.demo | escape }}">Demo ↗</a>{% endif %}</div>
+        {% if item.demo %}<a href="{{ item.demo | escape }}">Demo ↗</a>{% endif %}
+        {% if item.github %}<a href="{{ item.github | escape }}" aria-label="{{ item.name | escape }} on GitHub">GitHub ↗</a>{% endif %}</div>
       </div>
     </li>
     {% endfor %}

@@ -31,8 +31,9 @@
       "name": "Castachio",
       "category": "Apps",
       "description": "Stream video and audio from your iPhone or iPad to a Google TV or projector over AirPlay.",
-      "tags": ["Google TV", "In development"],
-      "url": "https://castachio.4z.nu/",
+      "tags": ["Google TV", "Open source"],
+      "url": "https://castachio.com/",
+      "github": "https://github.com/kaskajp/castachio",
       "cover": "castachio"
     },
     {

@@ -42,11 +42,16 @@ async function assetUrl(path) {
 }
 
 async function project(data) {
-  const { name, description, category, cover, tags, url, demo } = data;
+  const { name, description, category, cover, tags, url, demo, github } = data;
   [name, description, category, ...tags].forEach(requiredText);
   if (!/^[a-z0-9-]+$/.test(cover)) throw new Error("Invalid cover for " + name);
   const coverUrl = await assetUrl("images/" + cover + ".webp");
-  return { name, description, category, coverUrl, tags, url: externalLink(url), demo: demo && externalLink(demo) };
+  return {
+    name, description, category, coverUrl, tags,
+    url: externalLink(url),
+    demo: demo && externalLink(demo),
+    github: github && externalLink(github)
+  };
 }
 
 async function article({ slug, title, description, id }, read) {

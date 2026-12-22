@@ -6,7 +6,7 @@ const site = require("../src/_data/site");
 const publicationId = "00000000-0000-4000-8000-000000000001";
 const noteId = "00000000-0000-4000-8000-000000000002";
 
-function cms(t, { url = "https://example.org/", slug = "notes/example", status = 200 } = {}) {
+function cms(t, { url = "https://example.org/", github, slug = "notes/example", status = 200 } = {}) {
   const env = {
     ...process.env,
     ELEVENTY_ENV: "production",
@@ -17,7 +17,7 @@ function cms(t, { url = "https://example.org/", slug = "notes/example", status =
   t.mock.property(process, "env", env);
   const manifest = {
     ...require("../content/site.json"),
-    projects: [{ name: "Published", url, cover: "stowpot", category: "Tools", tags: [], description: "CMS item" }],
+    projects: [{ name: "Published", url, github, cover: "stowpot", category: "Tools", tags: [], description: "CMS item" }],
     notes: [{ id: noteId, title: "Test", description: "Japanese", slug }]
   };
   t.mock.method(globalThis, "fetch", async (path, options) => {
@@ -80,6 +80,11 @@ test("a CMS outage fails the build", async t => {
 
 test("a project cannot execute code through its link", async t => {
   cms(t, { url: "javascript:alert(1)" });
+  await assert.rejects(site, /Invalid project link/);
+});
+
+test("a repository link cannot execute code on the gallery", async t => {
+  cms(t, { github: "javascript:alert(1)" });
   await assert.rejects(site, /Invalid project link/);
 });
 
